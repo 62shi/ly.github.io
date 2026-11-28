@@ -1,0 +1,91 @@
+/* css/patch-ui.css —— 新功能专属美化补丁 */
+
+/* 1. 双梦角切换器美化 */
+#char-switcher-container {
+    position: fixed !important;
+    top: max(12px, env(safe-area-inset-top, 12px)) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 1000 !important;
+    width: auto !important;
+    pointer-events: none;
+}
+#char-switcher-container > div {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(var(--secondary-bg-rgb), 0.85) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(var(--accent-color-rgb), 0.25) !important;
+    border-radius: 20px !important;
+    padding: 4px 12px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+    transition: all 0.3s ease;
+}
+#char-switcher-container > div:hover {
+    border-color: rgba(var(--accent-color-rgb), 0.5) !important;
+    box-shadow: 0 6px 16px rgba(var(--accent-color-rgb), 0.15) !important;
+}
+#char-switcher-select {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-primary) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    outline: none !important;
+    font-family: var(--font-family) !important;
+    cursor: pointer !important;
+    padding-right: 4px;
+}
+
+/* 2. 听歌 / 游戏 弹窗美化 */
+#playlist-modal .modal-content,
+#game-modal .modal-content {
+    padding: 20px !important;
+    border-radius: 20px !important;
+    background: var(--secondary-bg) !important;
+    border: 1px solid var(--surface-border) !important;
+}
+.listen-timer-box, .game-timer-box {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(var(--accent-color-rgb), 0.1), rgba(var(--accent-color-rgb), 0.02));
+    border: 1px solid rgba(var(--accent-color-rgb), 0.2);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+.timer-label { font-size: 12px; color: var(--text-secondary); letter-spacing: 1px; margin-bottom: 4px; }
+.timer-value { font-size: 26px; font-weight: 700; color: var(--accent-color); font-family: monospace; text-shadow: 0 2px 10px rgba(var(--accent-color-rgb), 0.2); }
+
+.playlist-input-row, .game-input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.playlist-input-row input, .game-input-row input {
+    flex: 1; padding: 10px 14px; border: 1.5px solid var(--border-color); border-radius: 12px;
+    background: var(--primary-bg); color: var(--text-primary); font-size: 13px; font-family: var(--font-family); outline: none; transition: border-color 0.2s;
+}
+.playlist-input-row input:focus, .game-input-row input:focus { border-color: var(--accent-color); }
+
+.playlist-list {
+    max-height: 220px; overflow-y: auto; border: 1px solid var(--border-color);
+    border-radius: 12px; background: var(--primary-bg); margin-bottom: 16px;
+}
+.playlist-item {
+    display: flex; align-items: center; justify-content: space-between; padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color); transition: background 0.2s;
+}
+.playlist-item:last-child { border-bottom: none; }
+.playlist-item:hover { background: rgba(var(--accent-color-rgb), 0.05); }
+.song-name { font-size: 13px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+.song-action-btn { background: none; border: none; cursor: pointer; font-size: 14px; padding: 6px; border-radius: 8px; transition: all 0.2s; }
+.song-action-btn.play { color: var(--accent-color); }
+.song-action-btn.play:hover { background: rgba(var(--accent-color-rgb), 0.1); }
+.song-action-btn.delete { color: #ff4757; }
+.song-action-btn.delete:hover { background: rgba(255, 71, 87, 0.1); }
+
+.game-iframe-container {
+    width: 100%; height: 380px; background: var(--primary-bg); border: 1px solid var(--border-color);
+    border-radius: 16px; overflow: hidden; position: relative;
+}
+#game-iframe { width: 100%; height: 100%; border: none; display: none; }
+#game-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-secondary); gap: 12px; font-size: 13px; }
